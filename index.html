@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+        <meta charset="UTF-8">
+        <title>Painel de Missões</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  </head>
+  <body class="bg-dark text-white p-4">
+    <div class="container">
+        <h1 class="text-center text-success mb-4">Painel de Missões</h1>
+        <div class="card bg-secondary text-white p-4 mb-4 shadow">
+            <div calss="row g-2">
+                <div class="col-md-8">
+                    <input type="text" id="in-titulo" calss="form-control" placeholder="Título da Missão...">
+                </div>
+                <div class="col-md-4">
+                    <botton onclick="adicionarMissao()" class="btn btn-success w-100">Adicionar Missão</botton>
+                </div>
+            </div>
+        </div>
+
+        <ul id="lista-html" class="lis-group text-success shadow"></ul>
+
+    </div>
+
+    <script>
+
+        let bancoDeMissoes = JSON.parse(localStorage.getItem('saveGame'))|| [];
+        function atualizarTela(){
+            let ulHtml = document.getElementById('lista-html');
+            ulHtml.innerHTML = "";
+            for(let i =0; i < bancoDeMissoes.length; i++){
+                let missao = bancoDeMissoes[i];
+                ulHtml.innerHTML += `
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <strong>${missao}</strong>
+                    <button onclick="deletarMissao(${i})" class="btn btn-sm btn-danger">Apagar</button>
+                    </li>
+                `;
+            }
+        }
+
+        function adicionarMissao(){
+            let tituloDigitado = document.getElementById('in-titulo').value;
+            if(tituloDigitado ===""){
+                alert("Digite o nome da missão!");
+                return;
+            }
+            bancoDeMissoes.push(tituloDigitado);
+            document.getElementById('in-titulo').value = "";
+            atualizarTela();
+            salvarNoHD();
+
+        }
+        function deletarMissao(posicao) {
+            bancoDeMissoes.splice(posicao, 1);
+            atualizarTela();
+            salvarNoHD();
+        }
+        function salvarNoHD(){
+            localStorage.setItem('saveGame', JSON.stringify(bancoDeMissoes));
+        }
+        atualizarTela();
+    </script>
+  </body>
+    
+</html>
