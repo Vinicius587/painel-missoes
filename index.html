@@ -9,6 +9,7 @@
   <body class="bg-dark text-white p-4">
     <div class="container">
         <h1 class="text-center text-success mb-4">Painel de Missões</h1>
+        <h4 id= "contador"></h4>
         <div class="card bg-secondary text-white p-4 mb-4 shadow">
             <div calss="row g-2">
                 <div class="col-md-8">
@@ -39,12 +40,19 @@
                     </li>
                 `;
             }
+            let contadorHtml = document.getElementById('contador');
+                contadorHtml.innerHTML =`<div class="text-center text-danger mb-2">Total de missões: ${bancoDeMissoes.length}</div>`;
+            
         }
 
         function adicionarMissao(){
             let tituloDigitado = document.getElementById('in-titulo').value;
             if(tituloDigitado ===""){
                 alert("Digite o nome da missão!");
+                return;
+            }
+            else if( bancoDeMissoes.includes(tituloDigitado)== true){
+                alert("Essa missão já existe!");
                 return;
             }
             bancoDeMissoes.push(tituloDigitado);
